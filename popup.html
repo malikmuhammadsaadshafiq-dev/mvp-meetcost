@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeetCost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="typewriter">MeetCost</h1>
+      <div class="subtitle">Real-time Meeting Cost Calculator</div>
+    </header>
+    
+    <div id="feedback" class="feedback"></div>
+    
+    <form id="meeting-form" class="meeting-form">
+      <div class="form-group">
+        <label for="meeting-title">Meeting Title</label>
+        <input type="text" id="meeting-title" placeholder="e.g., Weekly Standup" required>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="meeting-date">Date & Time</label>
+          <input type="datetime-local" id="meeting-date" required>
+        </div>
+        <div class="form-group">
+          <label for="duration">Duration (min)</label>
+          <input type="number" id="duration" placeholder="30" min="5" max="480" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="attendees">Attendees (Name:Salary, comma separated)</label>
+        <input type="text" id="attendees" placeholder="Sarah Chen:140000, Marcus Johnson:160000" required>
+      </div>
+      
+      <button type="submit" id="add-btn" class="btn btn-primary">Add Meeting</button>
+    </form>
+    
+    <div class="actions">
+      <button id="clear-completed" class="btn btn-secondary">Clear Completed</button>
+      <button id="export-data" class="btn btn-secondary">Export Data</button>
+    </div>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Cost</div>
+        <div class="stat-value" id="total-cost">$0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Meetings</div>
+        <div class="stat-value" id="active-count">0</div>
+      </div>
+    </div>
+    
+    <div id="meetings-list" class="meetings-list"></div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
